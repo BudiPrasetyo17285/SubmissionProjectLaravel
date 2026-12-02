@@ -105,6 +105,12 @@ Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
 Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
 
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');
+
 // Tugas Pertemuan 6
 Route::get('/matakuliah', [MataKuliahController::class, 'index'])
     ->name('matakuliah.index');
