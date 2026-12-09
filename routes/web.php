@@ -7,6 +7,7 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\BukuController;
+use App\Http\Controllers\PeminjamanController;
 
 Route::get('/', function () { 
     return view('welcome'); 
@@ -133,3 +134,13 @@ Route::get('/buku/create', [BukuController::class, 'create'])
 
 Route::post('/buku', [BukuController::class, 'store'])
     ->name('buku.store');
+
+Route::get('/', fn() => redirect('/inner'));
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});

@@ -2,23 +2,27 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>@yield('title', 'Toko Praktikum')</title>
-
-    @stack('styles')
+    <title>@yield('judul')</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        nav a { margin-right: 14px; }
+        table { border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #999; padding: 8px 12px; }
+        th { background: #d9e2f3; }
+    </style>
 </head>
 <body>
 
-    @include('partials.navbar')
+    <nav>
+        <a href="/inner">Inner Join</a>
+        <a href="/left">Left Join</a>
+        <a href="/relasi">Relasi</a>
+        <a href="/aktif">Anggota Aktif</a>
+        <a href="/jumlah">Jumlah Pinjaman</a>
+    </nav>
 
-    <main>
-        @yield('content')
-    </main>
-
-    <footer>
-        <p>&copy; {{ date('Y') }} Toko Praktikum</p>
-    </footer>
-
-    @stack('scripts')
+    <h2>@yield('judul')</h2>
+    @yield('isi')
 
 </body>
 </html>
